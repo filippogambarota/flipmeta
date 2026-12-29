@@ -14,16 +14,16 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/filippogambarota/flipmeta/blob/v0.1.1/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/filippogambarota/flipmeta/blob/main/DESCRIPTION)
 
 Gambarota F (2026). *flipmeta: Robust Score Tests for Meta-Analysis
-Using Sign Flips*. R package version 0.1.1,
+Using Sign Flips*. R package version 0.1.2,
 <https://github.com/filippogambarota/flipmeta>.
 
     @Manual{,
       title = {flipmeta: Robust Score Tests for Meta-Analysis Using Sign Flips},
       author = {Filippo Gambarota},
       year = {2026},
-      note = {R package version 0.1.1},
+      note = {R package version 0.1.2},
       url = {https://github.com/filippogambarota/flipmeta},
     }

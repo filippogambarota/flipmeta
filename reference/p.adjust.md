@@ -1,8 +1,9 @@
 # Adjust p-values
 
-Adjusts p-values using `flipscores::p.adjust()`. If `by` is supplied,
-the adjustment is performed separately within each family defined by
-columns of `object$summary_table`.
+Adjusts p-values using
+[`flipscores::p.adjust()`](https://livioivil.github.io/flipscores/reference/jfs-methods.html).
+If `by` is supplied, the adjustment is performed separately within each
+family defined by columns of `object$summary_table`.
 
 ## Usage
 
@@ -23,8 +24,9 @@ p.adjust(object, by = NULL, method = "maxT", tail = 0, ...)
 
 - method:
 
-  Adjustment method passed to `flipscores::p.adjust()`. It can be
-  `"maxT"`, one of the min-p aliases supported by `flipscores`
+  Adjustment method passed to
+  [`flipscores::p.adjust()`](https://livioivil.github.io/flipscores/reference/jfs-methods.html).
+  It can be `"maxT"`, one of the min-p aliases supported by `flipscores`
   (`"minp"`, `"minP"`, `"Tippet"`, `"Tippett"`), another method accepted
   by that function, or a custom function taking `Tspace` and returning
   one adjusted p-value per column.
@@ -36,7 +38,8 @@ p.adjust(object, by = NULL, method = "maxT", tail = 0, ...)
 
 - ...:
 
-  Further arguments passed to `flipscores::p.adjust()`.
+  Further arguments passed to
+  [`flipscores::p.adjust()`](https://livioivil.github.io/flipscores/reference/jfs-methods.html).
 
 ## Value
 
@@ -53,4 +56,4 @@ base R behavior is intended.
 ## See also
 
 [`stats::p.adjust()`](https://rdrr.io/r/stats/p.adjust.html),
-`flipscores::p.adjust()`
+[`flipscores::p.adjust()`](https://livioivil.github.io/flipscores/reference/jfs-methods.html)

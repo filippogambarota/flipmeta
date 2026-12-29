@@ -146,7 +146,7 @@ result$summary_table
 #>   .assign k coefficient  estimate        se statistic.rma statistic    score
 #> 1       1 8        dose 0.3037184 0.1665676      1.823394  1.823394 10.94687
 #>   tau2_null          p
-#> 1         0 0.05050505
+#> 1         0 0.01010101
 
 fits <- list(
     all_studies = fit,
