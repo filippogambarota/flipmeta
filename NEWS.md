@@ -1,3 +1,21 @@
+# flipmeta 0.1.2
+
+## Bug fixes
+
+- `p.adjust()` works again with the current development version of
+  flipscores. Since livioivil/flipscores@5e87e71 (2026-12-19),
+  `flipscores::p.adjust()` is an S3 generic with no method for `fm`/`fml`
+  objects, so `flipmeta::p.adjust()` fell back to `stats::p.adjust()` and
+  failed with "'arg' should be one of ...". The flip-score adjustment is now
+  called in a way that works with flipscores before and after that change, and
+  the result keeps its `fm`/`fml` class.
+
+## Dependencies
+
+- The flipscores dependency is pinned to livioivil/flipscores@85607ea in
+  `Remotes`, so that future changes to flipscores do not silently change
+  flipmeta's behaviour.
+
 # flipmeta 0.1.1
 
 # flipmeta 0.1.0

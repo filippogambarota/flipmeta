@@ -113,3 +113,32 @@ test_that("maxT adjustment matches a direct step-down calculation", {
     expect_equal(adjusted$summary_table$p.adj, manual_stepdown_maxT(Tspace))
     expect_true(all(adjusted$summary_table$p.adj >= raw_p))
 })
+
+test_that("p.adjust keeps the flipmeta classes of the result", {
+    single <- make_adjustment_result()
+    adjusted <- flipmeta::p.adjust(single, method = "maxT")
+    expect_identical(class(adjusted), class(single))
+    expect_false(inherits(adjusted, "jfs"))
+    expect_true(isTRUE(adjusted$p.adjust))
+
+    grouped <- flipmeta::p.adjust(single, by = "family", method = "maxT")
+    expect_identical(class(grouped), class(single))
+})
+
+test_that("p.adjust uses the flip-score maxT, not stats::p.adjust", {
+    # Regression test: with flipscores >= 2026-12-19, objects of class
+    # "fm"/"fml" were dispatched to p.adjust.default() and failed with
+    # "'arg' should be one of ..." from stats::p.adjust().
+    result <- make_adjustment_result()
+    expect_no_error(
+        adjusted <- flipmeta::p.adjust(
+            result,
+            method = "maxT",
+            alphas = seq(0, 1, by = 1 / result$B)
+        )
+    )
+    expect_equal(
+        adjusted$summary_table$p.adj,
+        manual_stepdown_maxT(result$Tspace)
+    )
+})

@@ -31,12 +31,7 @@ p.adjust <- function(object, by = NULL, method = "maxT", tail = 0, ...) {
     tail <- .validate_adjustment_tail(tail)
 
     if (is.null(by)) {
-        object <- flipscores::p.adjust(
-            object = object,
-            method = method,
-            tail = tail,
-            ...
-        )
+        object <- .flipscores_adjust(object, method = method, tail = tail, ...)
     } else{
         if (
             !is.character(by) || length(by) < 1L || anyNA(by) ||
@@ -74,12 +69,7 @@ p.adjust <- function(object, by = NULL, method = "maxT", tail = 0, ...) {
             object_i$summary_table <- object$summary_table[idx, , drop = FALSE]
             object_i$Tspace <- object$Tspace[, idx, drop = FALSE]
 
-            object_i <- flipscores::p.adjust(
-                object = object_i,
-                method = method,
-                tail = tail,
-                ...
-            )
+            object_i <- .flipscores_adjust(object_i, method = method, tail = tail, ...)
 
             object$summary_table$p.adj[idx] <- object_i$summary_table$p.adj
         }
@@ -139,4 +129,22 @@ p.adjust <- function(object, by = NULL, method = "maxT", tail = 0, ...) {
     }
 
     tail
+}
+
+# Calls the flip-score adjustment in flipscores, whatever its version:
+# - before livioivil/flipscores@5e87e71 (2026-12-19), flipscores::p.adjust()
+#   is a plain function of (object, method, tail, ...) that only needs Tspace
+#   and summary_table;
+# - from that commit on, it is an S3 generic with no method for "fm"/"fml", so
+#   it would fall back to p.adjust.default() and hence stats::p.adjust().
+# Prepending "jfs" for the duration of the call selects p.adjust.jfs(). The
+# object is passed unnamed so that it matches the first formal argument of both
+# signatures (`object` before, `p` after). The original class is restored so
+# that flipmeta's print(), summary(), plot() and spec_curve() keep dispatching.
+.flipscores_adjust <- function(object, method, tail, ...) {
+    cls <- class(object)
+    class(object) <- c("jfs", cls)
+    out <- flipscores::p.adjust(object, method = method, tail = tail, ...)
+    class(out) <- cls
+    out
 }
